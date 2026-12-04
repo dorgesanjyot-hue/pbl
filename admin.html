@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Community Complaint &amp; Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Zeal Education Society's</span>
+        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+      </div>
+      <div class="institution-meta">
+        <span>Computer Engineering Department</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CivicResolve</strong>
+          <small>Community Reporting Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
+        <a href="track.html" class="nav-link">Track Issues</a>
+        <a href="admin.html" class="nav-link active">Admin Panel</a>
+        <a href="about.html" class="nav-link">About Project</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Admin Panel</span></div>
+      <h1>Administrator Review Dashboard</h1>
+      <p>Review incoming community complaints, update resolution status, and post official follow-up remarks.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="info-callout hidden" id="adminGuardNotice" style="margin-top: 0; margin-bottom: 1.5rem;">
+        <strong>Admin Login Required for MySQL Writes:</strong> You are currently browsing in read-only mode. <a href="login.html" style="text-decoration: underline; font-weight: 700;">Sign in as Admin</a> (<code>admin@zcoer.edu</code> / <code>admin123</code>) to update or delete database records.
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span class="stat-label">Total Reports</span>
+          <strong class="stat-val" id="statTotal">0</strong>
+        </div>
+        <div class="stat-box stat-submitted">
+          <span class="stat-label">Submitted</span>
+          <strong class="stat-val" id="statSubmitted">0</strong>
+        </div>
+        <div class="stat-box stat-progress">
+          <span class="stat-label">In Progress</span>
+          <strong class="stat-val" id="statProgress">0</strong>
+        </div>
+        <div class="stat-box stat-resolved">
+          <span class="stat-label">Resolved</span>
+          <strong class="stat-val" id="statResolved">0</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="admin-toolbar">
+          <div>
+            <h2 style="font-size: 1.2rem; margin: 0;">Complaint Management Queue</h2>
+            <p class="form-toast" id="adminToast" role="status" aria-live="polite" style="margin-top: 0.25rem;"></p>
+          </div>
+          <button type="button" class="btn-outline-sm" id="resetDemoBtn">Reset Demo Samples</button>
+        </div>
+
+        <div class="tracker-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="adminSearchInput" placeholder="Search tickets by ID, location, or category..." />
+          </div>
+
+          <div class="filter-pills" id="adminStatusFilters" role="group" aria-label="Filter admin queue by status">
+            <button type="button" class="filter-btn active" data-status="All">All</button>
+            <button type="button" class="filter-btn" data-status="Submitted">Submitted</button>
+            <button type="button" class="filter-btn" data-status="In Progress">In Progress</button>
+            <button type="button" class="filter-btn" data-status="Resolved">Resolved</button>
+          </div>
+        </div>
+
+        <div class="complaint-list" id="adminComplaintList" style="max-height: none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-thankyou">
+        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
+        <h2>Community Complaint &amp; Problem Reporting System</h2>
+        <p>Group 35 • Computer Engineering Department</p>
+      </div>
+      <div class="footer-meta">
+        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
+        <p>Academic Year 2026–2027 • Semester I</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

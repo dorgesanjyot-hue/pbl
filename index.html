@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Community Complaint &amp; Problem Reporting System</title>
+  <meta name="description" content="Report, track, and resolve community issues online — Zeal College of Engineering and Research, Computer Engineering Department." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Institutional Top Bar -->
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Zeal Education Society's</span>
+        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+      </div>
+      <div class="institution-meta">
+        <span>Computer Engineering Department</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared App Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CivicResolve</strong>
+          <small>Community Reporting Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
+        <a href="track.html" class="nav-link">Track Issues</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        <a href="about.html" class="nav-link">About Project</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- App Hero + Quick Lookup -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            ZCOER Computer Engineering • Group 35 • AY 2026–2027
+          </div>
+          <h1>Report, Track &amp; Resolve Local Community Issues</h1>
+          <p class="hero-subtitle">
+            A centralized digital portal for residents, students, and local administrators to submit complaints with photos, monitor live progress, and ensure accountable follow-up.
+          </p>
+
+          <div class="hero-actions">
+            <a href="report.html" class="btn btn-primary">
+              + Report a New Issue
+            </a>
+            <a href="track.html" class="btn btn-secondary">
+              Track All Complaints
+            </a>
+            <a href="login.html" class="btn btn-ghost">
+              Resident / Admin Login →
+            </a>
+          </div>
+
+          <div class="team-card">
+            <div class="team-item">
+              <span class="team-label">Presented By</span>
+              <strong id="displayGroupName">Group 35</strong>
+            </div>
+            <div class="team-item">
+              <span class="team-label">Students &amp; Roll Numbers</span>
+              <strong id="displayStudents">[Add group details]</strong>
+            </div>
+            <div class="team-item">
+              <span class="team-label">Guided By</span>
+              <strong id="displayGuide">Prof. [Faculty Name]</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Track Widget -->
+        <aside class="quick-track-card">
+          <span class="mono-pill">INSTANT LOOKUP</span>
+          <h2>Check Complaint Status</h2>
+          <p class="tracker-sub">Enter a Tracking ID (e.g., <code>ZC-2026-101</code>) or keyword to inspect current status.</p>
+          <form id="quickTrackForm" class="quick-track-form">
+            <input type="search" id="quickTrackInput" placeholder="e.g. ZC-2026-101 or Lab 304" required />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <div id="quickTrackResult" class="quick-track-result"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Portal Metrics -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">LIVE PORTAL SUMMARY</span>
+          <h2>Community Resolution Overview</h2>
+          <p class="section-lead">Real-time count of issues across Submitted, In Progress, and Resolved stages.</p>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <span class="stat-label">Total Reports</span>
+            <strong class="stat-val" id="statTotal">0</strong>
+          </div>
+          <div class="stat-box stat-submitted">
+            <span class="stat-label">Submitted</span>
+            <strong class="stat-val" id="statSubmitted">0</strong>
+          </div>
+          <div class="stat-box stat-progress">
+            <span class="stat-label">In Progress</span>
+            <strong class="stat-val" id="statProgress">0</strong>
+          </div>
+          <div class="stat-box stat-resolved">
+            <span class="stat-label">Resolved</span>
+            <strong class="stat-val" id="statResolved">0</strong>
+          </div>
+        </div>
+
+        <!-- 3-Step Flow -->
+        <div class="lifecycle-cards">
+          <div class="lifecycle-step step-report">
+            <div class="step-badge">STEP 01</div>
+            <h3>REPORT</h3>
+            <p>Resident logs in or fills the Report Issue form with category, location, description, and optional photo.</p>
+          </div>
+          <div class="lifecycle-arrow" aria-hidden="true">→</div>
+          <div class="lifecycle-step step-review">
+            <div class="step-badge">STEP 02</div>
+            <h3>REVIEW</h3>
+            <p>Administrator inspects incoming tickets in the Admin Panel and assigns resolution action.</p>
+          </div>
+          <div class="lifecycle-arrow" aria-hidden="true">→</div>
+          <div class="lifecycle-step step-resolve">
+            <div class="step-badge">STEP 03</div>
+            <h3>RESOLVE</h3>
+            <p>Status updates to In Progress or Resolved with remarks so residents can track completion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Reported Issues -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header demo-header-row">
+          <div>
+            <span class="section-number">RECENT SUBMISSIONS</span>
+            <h2>Latest Community Reports</h2>
+            <p class="section-lead">Recent complaints recorded in the centralized database.</p>
+          </div>
+          <a href="track.html" class="btn btn-secondary">View All &amp; Filter →</a>
+        </div>
+
+        <div class="recent-grid" id="recentComplaints"></div>
+      </div>
+    </section>
+
+    <!-- Where It Can Be Used -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">SUPPORTED COMMUNITIES</span>
+          <h2>Where This Portal Can Be Used</h2>
+          <p class="section-lead">Customizable categories and authorities for multiple community setups.</p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="app-card">
+            <span class="app-num">01</span>
+            <h3>Residential Societies</h3>
+            <p>Report broken lights, water leakage, waste collection, and maintenance issues.</p>
+            <div class="app-tags"><span>Broken Lights</span><span>Water Leakage</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">02</span>
+            <h3>College Campus</h3>
+            <p>Report damaged classroom facilities, lab equipment, or sanitation problems.</p>
+            <div class="app-tags"><span>Facilities</span><span>Sanitation</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">03</span>
+            <h3>Local Community</h3>
+            <p>Record road damage, drainage blockages, noise concerns, or public-area hazards.</p>
+            <div class="app-tags"><span>Road Damage</span><span>Drainage</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">04</span>
+            <h3>Municipal Support Desk</h3>
+            <p>Organize citizen reports centrally and monitor progress by category or status.</p>
+            <div class="app-tags"><span>Categorized</span><span>Monitoring</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Strip -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h2>Need to Report a Local Problem?</h2>
+            <p>Submit an issue in under a minute or explore the full PBL documentation and architecture.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="report.html" class="btn btn-white">Report an Issue</a>
+            <a href="about.html" class="btn btn-secondary">Project Documentation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-thankyou">
+        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
+        <h2>Community Complaint &amp; Problem Reporting System</h2>
+        <p>A web-based platform for reporting, tracking and resolving local issues.</p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Group 35</strong> • Computer Engineering Department</p>
+        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041 | India</p>
+        <p>PBL / Seminar Presentation • Academic Year 2026–2027 • Semester I</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

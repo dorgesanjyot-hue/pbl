@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Community Complaint &amp; Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Zeal Education Society's</span>
+        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+      </div>
+      <div class="institution-meta">
+        <span>Computer Engineering Department</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CivicResolve</strong>
+          <small>Community Reporting Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
+        <a href="track.html" class="nav-link">Track Issues</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        <a href="about.html" class="nav-link">About Project</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link active" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <div class="container" style="display: grid; place-items: center;">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="mono-pill">ACCOUNT ACCESS</span>
+          <h1 style="margin-top: 0.65rem;">Sign In to CivicResolve</h1>
+          <p>Access your Resident dashboard or Administrator review queue.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" placeholder="e.g., admin@zcoer.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password <span class="req">*</span></label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+
+          <div class="auth-hint" style="margin-bottom: 1rem;">
+            <strong>Quick Demo Credentials:</strong><br />
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem;">
+              <button type="button" class="btn-outline-sm" data-fill-email="admin@zcoer.edu" data-fill-pass="admin123">
+                Fill Admin (admin@zcoer.edu)
+              </button>
+              <button type="button" class="btn-outline-sm" data-fill-email="resident@zcoer.edu" data-fill-pass="resident123">
+                Fill Resident (resident@zcoer.edu)
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          <p class="form-toast" id="loginToast" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-switch-link">
+          Don't have an account? <a href="register.html">Register as a Resident</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-thankyou">
+        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
+        <h2>Community Complaint &amp; Problem Reporting System</h2>
+        <p>Group 35 • Computer Engineering Department</p>
+      </div>
+      <div class="footer-meta">
+        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
+        <p>Academic Year 2026–2027 • Semester I</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

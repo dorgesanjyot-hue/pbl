@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Issue | Community Complaint &amp; Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="report">
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Zeal Education Society's</span>
+        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+      </div>
+      <div class="institution-meta">
+        <span>Computer Engineering Department</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CivicResolve</strong>
+          <small>Community Reporting Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
+        <a href="track.html" class="nav-link">Track Issues</a>
+        <a href="admin.html" class="nav-link">Admin Panel</a>
+        <a href="about.html" class="nav-link">About Project</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Report Issue</span></div>
+      <h1>Submit a Community Complaint</h1>
+      <p>Fill out the issue details below with category, exact location, description, and an optional photo so administrators can review and resolve it.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container report-layout">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Complaint Registration Form</h2>
+          <span class="mono-pill">STEP 01 • REPORT</span>
+        </div>
+
+        <form id="complaintForm" novalidate>
+          <div class="form-group">
+            <label for="cTitle">Issue Title <span class="req">*</span></label>
+            <input type="text" id="cTitle" placeholder="e.g., Streetlight flickering near Main Gate" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cCategory">Category <span class="req">*</span></label>
+              <select id="cCategory" required>
+                <option value="Broken Lights">Broken Lights</option>
+                <option value="Water Leakage">Water Leakage</option>
+                <option value="Waste Collection">Waste Collection</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Campus Maintenance">Campus Maintenance</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Noise Concern">Noise Concern</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cContext">Community / Area <span class="req">*</span></label>
+              <select id="cContext" required>
+                <option value="College Campus">College Campus</option>
+                <option value="Residential Society">Residential Society</option>
+                <option value="Local Community">Local Community</option>
+                <option value="Municipal Support Desk">Municipal Support Desk</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cLocation">Exact Location <span class="req">*</span></label>
+            <input type="text" id="cLocation" placeholder="e.g., ZCOER Building B, 2nd Floor Corridor" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cDescription">Problem Description <span class="req">*</span></label>
+            <textarea id="cDescription" rows="4" placeholder="Describe what happened, how long it has persisted, and any safety impact..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cReporter">Reporter Name</label>
+              <input type="text" id="cReporter" placeholder="Optional (auto-filled if logged in)" />
+            </div>
+            <div class="form-group">
+              <label for="cPhoto">Optional Photo Evidence</label>
+              <input type="file" id="cPhoto" accept="image/*" />
+            </div>
+          </div>
+
+          <div id="photoPreviewWrap" class="photo-preview hidden">
+            <img id="photoPreviewImg" alt="Uploaded complaint attachment preview" />
+            <button type="button" id="clearPhotoBtn" class="btn-link-sm">Remove photo</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Complaint</button>
+          <p class="form-toast" id="formToast" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="success-banner hidden" id="reportSuccessBanner">
+          <div>
+            <strong>Complaint Submitted Successfully!</strong>
+            <span>Your Tracking ID is <code id="createdTicketId">ZC-2026-105</code>.</span>
+          </div>
+          <a href="track.html" class="btn btn-primary" id="trackCreatedLink">Track Status →</a>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Guidelines for Faster Resolution</h3>
+        <ul class="check-list" style="margin-top: 1rem;">
+          <li>
+            <span class="check-icon" aria-hidden="true">1</span>
+            <div>
+              <strong>Choose Accurate Category</strong>
+              <p>Selecting the right category routes the ticket to the appropriate maintenance team.</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">2</span>
+            <div>
+              <strong>Mention Clear Landmarks</strong>
+              <p>Include wing, floor, room number, or street landmark in the location field.</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">3</span>
+            <div>
+              <strong>Attach a Photo (Optional)</strong>
+              <p>Visual evidence helps administrators verify severity immediately.</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">4</span>
+            <div>
+              <strong>Save Your Tracking ID</strong>
+              <p>Use your generated <code>ZC-2026-XXX</code> code on the <a href="track.html" style="color: var(--primary); font-weight: 600;">Track Issues</a> page.</p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-thankyou">
+        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
+        <h2>Community Complaint &amp; Problem Reporting System</h2>
+        <p>Group 35 • Computer Engineering Department</p>
+      </div>
+      <div class="footer-meta">
+        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
+        <p>Academic Year 2026–2027 • Semester I</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
