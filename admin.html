@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Community Complaint &amp; Problem Reporting System</title>
+  <title>Admin Portal | Community Complaint &amp; Problem Reporting System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +13,11 @@
   <div class="institution-bar">
     <div class="container institution-bar-inner">
       <div class="institution-text">
-        <span class="badge-pill">Zeal Education Society's</span>
-        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
       </div>
       <div class="institution-meta">
-        <span>Computer Engineering Department</span>
+        <span>Helpline: 1800-555-0194</span>
         <span class="dot-sep" aria-hidden="true">•</span>
         <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
       </div>
@@ -34,8 +34,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>CivicResolve</strong>
-          <small>Community Reporting Portal</small>
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
         </span>
       </a>
 
@@ -45,10 +45,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
-        <a href="track.html" class="nav-link">Track Issues</a>
-        <a href="admin.html" class="nav-link active">Admin Panel</a>
-        <a href="about.html" class="nav-link">About Project</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link active" id="navAdminLink">Admin</a>
         <div class="nav-auth-group">
           <span class="auth-user-pill hidden" id="navUserBadge"></span>
           <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
@@ -61,75 +64,400 @@
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Admin Panel</span></div>
-      <h1>Administrator Review Dashboard</h1>
-      <p>Review incoming community complaints, update resolution status, and post official follow-up remarks.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Administrator Portal</span></div>
+      <h1>Administrator Grievance Management Console</h1>
+      <p>Review complaints, assign municipal departments, post official remarks, monitor analytics, and export reports.</p>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
-      <div class="info-callout hidden" id="adminGuardNotice" style="margin-top: 0; margin-bottom: 1.5rem;">
-        <strong>Admin Login Required for MySQL Writes:</strong> You are currently browsing in read-only mode. <a href="login.html" style="text-decoration: underline; font-weight: 700;">Sign in as Admin</a> (<code>admin@zcoer.edu</code> / <code>admin123</code>) to update or delete database records.
+      <!-- Dedicated Admin Sign-In Gate -->
+      <div class="auth-card hidden" id="adminLoginGate" style="margin: 0 auto;">
+        <div class="auth-card-header">
+          <span class="mono-pill">ADMINISTRATOR ACCESS</span>
+          <h2 style="margin-top: 0.65rem;">Administrator Sign In</h2>
+          <p>Sign in with your Administrator credentials to manage complaints, departments, and analytics.</p>
+        </div>
+
+        <form id="adminGateForm" novalidate>
+          <div class="form-group">
+            <label for="adminGateEmail">Admin Email or Mobile <span class="req">*</span></label>
+            <input type="text" id="adminGateEmail" placeholder="e.g., admin@civicportal.org" required />
+          </div>
+          <div class="form-group">
+            <label for="adminGatePass">Password <span class="req">*</span></label>
+            <div class="input-toggle-wrap">
+              <input type="password" id="adminGatePass" placeholder="Enter administrator password" required />
+              <button type="button" class="toggle-pass-btn" data-toggle-target="adminGatePass" aria-label="Show or hide password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-hint" style="margin-bottom: 1rem;">
+            <strong>Demo Admin Account:</strong> <code>admin@civicportal.org</code> / <code>admin123</code>
+            <div style="margin-top: 0.45rem;">
+              <button type="button" class="btn-outline-sm" id="fillAdminGateBtn">Fill Admin Credentials</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Access Admin Console</button>
+          <p class="form-toast" id="adminGateToast" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
-      <div class="stats-strip">
-        <div class="stat-box">
-          <span class="stat-label">Total Reports</span>
-          <strong class="stat-val" id="statTotal">0</strong>
-        </div>
-        <div class="stat-box stat-submitted">
-          <span class="stat-label">Submitted</span>
-          <strong class="stat-val" id="statSubmitted">0</strong>
-        </div>
-        <div class="stat-box stat-progress">
-          <span class="stat-label">In Progress</span>
-          <strong class="stat-val" id="statProgress">0</strong>
-        </div>
-        <div class="stat-box stat-resolved">
-          <span class="stat-label">Resolved</span>
-          <strong class="stat-val" id="statResolved">0</strong>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="admin-toolbar">
-          <div>
-            <h2 style="font-size: 1.2rem; margin: 0;">Complaint Management Queue</h2>
-            <p class="form-toast" id="adminToast" role="status" aria-live="polite" style="margin-top: 0.25rem;"></p>
+      <!-- Admin Portal Shell -->
+      <div class="portal-shell hidden" id="adminPortalShell">
+        <aside class="portal-sidebar" aria-label="Admin Navigation">
+          <div class="sidebar-profile">
+            <span class="sidebar-role-pill">System Administrator</span>
+            <strong id="adminSidebarName">Administrator</strong>
+            <small id="adminSidebarEmail"></small>
           </div>
-          <button type="button" class="btn-outline-sm" id="resetDemoBtn">Reset Demo Samples</button>
-        </div>
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-link active" data-admin-tab="dashboard"><span>Dashboard</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="complaints"><span>All Complaints</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="categories"><span>Manage Categories</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="users"><span>Manage Users</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="departments"><span>Assign Departments</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="analytics"><span>Reports &amp; Analytics</span></button>
+            <button type="button" class="sidebar-link" data-admin-tab="settings"><span>Settings</span></button>
+            <button type="button" class="sidebar-link sidebar-link-danger" id="adminSidebarLogout"><span>Logout</span></button>
+          </nav>
+        </aside>
 
-        <div class="tracker-controls">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="adminSearchInput" placeholder="Search tickets by ID, location, or category..." />
+        <div class="portal-main">
+          <!-- Admin 5-Card Stats -->
+          <div class="stats-strip-5">
+            <div class="stat-box">
+              <span class="stat-label">Total Complaints</span>
+              <strong class="stat-val" id="statTotal">0</strong>
+            </div>
+            <div class="stat-box stat-submitted">
+              <span class="stat-label">New Complaints</span>
+              <strong class="stat-val" id="statNew">0</strong>
+            </div>
+            <div class="stat-box stat-review">
+              <span class="stat-label">Pending Review</span>
+              <strong class="stat-val" id="statPending">0</strong>
+            </div>
+            <div class="stat-box stat-progress">
+              <span class="stat-label">In Progress</span>
+              <strong class="stat-val" id="statProgress">0</strong>
+            </div>
+            <div class="stat-box stat-resolved">
+              <span class="stat-label">Resolved</span>
+              <strong class="stat-val" id="statResolved">0</strong>
+            </div>
           </div>
 
-          <div class="filter-pills" id="adminStatusFilters" role="group" aria-label="Filter admin queue by status">
-            <button type="button" class="filter-btn active" data-status="All">All</button>
-            <button type="button" class="filter-btn" data-status="Submitted">Submitted</button>
-            <button type="button" class="filter-btn" data-status="In Progress">In Progress</button>
-            <button type="button" class="filter-btn" data-status="Resolved">Resolved</button>
-          </div>
-        </div>
+          <p class="form-toast" id="adminToast" role="status" aria-live="polite" style="margin: 0;"></p>
 
-        <div class="complaint-list" id="adminComplaintList" style="max-height: none;"></div>
+          <!-- Tab: Dashboard Overview -->
+          <section id="adminTabDashboard" class="admin-panel-view">
+            <div class="card">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.2rem; margin: 0;">Recent Incoming Complaints</h2>
+                  <p class="tracker-sub">Quick overview of recent grievances requiring attention.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button type="button" class="btn-outline-sm" data-admin-jump="analytics">View Analytics</button>
+                  <button type="button" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;" data-admin-jump="complaints">Manage All Complaints</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Title &amp; Citizen</th>
+                      <th>Category</th>
+                      <th>Priority</th>
+                      <th>Department</th>
+                      <th>Status</th>
+                      <th>Quick Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminOverviewTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: All Complaints -->
+          <section id="adminTabComplaints" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.2rem; margin: 0;">Complaint Management Queue</h2>
+                  <p class="tracker-sub">Update status, assign departments, post official remarks, inspect photos, or remove duplicates.</p>
+                </div>
+                <button type="button" class="btn-outline-sm" id="adminExportCsvQuick">Export CSV</button>
+              </div>
+
+              <div class="tracker-controls">
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="adminSearchInput" placeholder="Search ID, title, citizen, city, or location..." />
+                </div>
+
+                <select id="adminCategoryFilter" aria-label="Filter by category" style="width: auto; min-width: 180px;">
+                  <option value="All">All Categories</option>
+                  <option value="Road and Transportation">Road and Transportation</option>
+                  <option value="Water Supply">Water Supply</option>
+                  <option value="Electricity">Electricity</option>
+                  <option value="Garbage and Waste Management">Garbage and Waste Management</option>
+                  <option value="Drainage and Sewage">Drainage and Sewage</option>
+                  <option value="Street Lights">Street Lights</option>
+                  <option value="Public Safety">Public Safety</option>
+                  <option value="Sanitation">Sanitation</option>
+                  <option value="Noise Pollution">Noise Pollution</option>
+                  <option value="Other Issues">Other Issues</option>
+                </select>
+
+                <select id="adminPriorityFilter" aria-label="Filter by priority" style="width: auto; min-width: 130px;">
+                  <option value="All">All Priorities</option>
+                  <option value="High">High Priority</option>
+                  <option value="Medium">Medium Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+
+                <div class="filter-pills" id="adminStatusFilters" role="group" aria-label="Filter admin queue by status">
+                  <button type="button" class="filter-btn active" data-status="All">All</button>
+                  <button type="button" class="filter-btn" data-status="Submitted">Submitted</button>
+                  <button type="button" class="filter-btn" data-status="Under Review">Under Review</button>
+                  <button type="button" class="filter-btn" data-status="In Progress">In Progress</button>
+                  <button type="button" class="filter-btn" data-status="Resolved">Resolved</button>
+                </div>
+              </div>
+
+              <div class="complaint-list" id="adminComplaintList" style="max-height: none;"></div>
+            </div>
+          </section>
+
+          <!-- Tab: Manage Categories -->
+          <section id="adminTabCategories" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 style="font-size: 1.2rem; margin: 0;">Manage Complaint Categories</h2>
+                <span class="mono-pill">ROUTING RULES</span>
+              </div>
+
+              <form id="addCategoryForm" class="form-row" style="grid-template-columns: 1fr 1fr auto; align-items: end; margin-bottom: 1.25rem;">
+                <div class="form-group" style="margin: 0;">
+                  <label for="newCatName">Category Name <span class="req">*</span></label>
+                  <input type="text" id="newCatName" placeholder="e.g., Public Parks & Trees" required />
+                </div>
+                <div class="form-group" style="margin: 0;">
+                  <label for="newCatDept">Default Department</label>
+                  <select id="newCatDept"></select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Category</button>
+              </form>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category Name</th>
+                      <th>Default Assigned Department</th>
+                      <th>Active Complaints</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminCategoriesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: Manage Users -->
+          <section id="adminTabUsers" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 style="font-size: 1.2rem; margin: 0;">Registered Citizens &amp; Users</h2>
+                <span class="mono-pill">USER DIRECTORY</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Full Name</th>
+                      <th>Email</th>
+                      <th>Mobile</th>
+                      <th>City &amp; Pincode</th>
+                      <th>Role</th>
+                      <th>Complaints</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: Assign Departments -->
+          <section id="adminTabDepartments" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 style="font-size: 1.2rem; margin: 0;">Departments &amp; Workload Assignment</h2>
+                <span class="mono-pill">DEPARTMENT DESK</span>
+              </div>
+
+              <form id="addDeptForm" class="form-row" style="grid-template-columns: 1fr 1fr auto; align-items: end; margin-bottom: 1.25rem;">
+                <div class="form-group" style="margin: 0;">
+                  <label for="newDeptName">Department Name <span class="req">*</span></label>
+                  <input type="text" id="newDeptName" placeholder="e.g., Parks & Horticulture" required />
+                </div>
+                <div class="form-group" style="margin: 0;">
+                  <label for="newDeptEmail">Contact Email</label>
+                  <input type="email" id="newDeptEmail" placeholder="parks@civicportal.org" />
+                </div>
+                <button type="submit" class="btn btn-primary">Add Department</button>
+              </form>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Department</th>
+                      <th>Contact Email</th>
+                      <th>Assigned Tickets</th>
+                      <th>Resolved</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminDeptsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: Reports & Analytics -->
+          <section id="adminTabAnalytics" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.2rem; margin: 0;">Reports &amp; Analytics</h2>
+                  <p class="tracker-sub">Category-wise, status-wise, and monthly grievance trends.</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="exportCsvBtn">Export Report (CSV)</button>
+              </div>
+
+              <div class="analytics-grid">
+                <div class="card" style="box-shadow: none; background: var(--surface-muted);">
+                  <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Resolved vs Pending Breakdown</h3>
+                  <p class="tracker-sub">Overall resolution efficiency across all submissions</p>
+                  <div id="analyticsStatusChart" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div class="card" style="box-shadow: none; background: var(--surface-muted);">
+                  <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Monthly Complaint Statistics</h3>
+                  <p class="tracker-sub">Submissions and resolutions grouped by month</p>
+                  <div id="analyticsMonthlyChart" class="bar-chart-list"></div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 1.25rem; box-shadow: none; background: var(--surface-muted);">
+                <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Category-Wise Complaints</h3>
+                <p class="tracker-sub">Volume distribution across all 10 civic service categories</p>
+                <div id="analyticsCategoryChart" class="bar-chart-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab: Settings -->
+          <section id="adminTabSettings" class="admin-panel-view hidden">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 style="font-size: 1.2rem; margin: 0;">Portal Settings &amp; Maintenance</h2>
+                <span class="mono-pill">CONFIGURATION</span>
+              </div>
+              <div style="display: grid; gap: 1rem;">
+                <div class="info-callout" style="margin-top: 0;">
+                  <strong>Environment Status:</strong> <span id="settingsModeText">Demo Mode (Browser Storage)</span>. Sample demonstration records are flagged separately from newly submitted citizen complaints.
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                  <button type="button" class="btn btn-secondary" id="resetDemoBtn">Restore Default Sample Complaints</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-thankyou">
-        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
-        <h2>Community Complaint &amp; Problem Reporting System</h2>
-        <p>Group 35 • Computer Engineering Department</p>
+  <!-- Complaint Detail & Photo Modal -->
+  <div class="modal-backdrop hidden" id="complaintDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box" style="width: min(680px, 100%); max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Complaint Details</h3>
+        <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close modal">&times;</button>
       </div>
-      <div class="footer-meta">
-        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
-        <p>Academic Year 2026–2027 • Semester I</p>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="delModalTitle">
+    <div class="modal-box" style="width: min(420px, 100%);">
+      <div class="modal-header">
+        <h3 id="delModalTitle">Confirm Deletion</h3>
+        <button type="button" class="modal-close" id="closeDeleteModal" aria-label="Close modal">&times;</button>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">
+        Are you sure you want to permanently remove complaint <strong id="delConfirmId"></strong>? This action is intended for inappropriate or duplicate reports.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" style="background: #b91c1c;" id="confirmDeleteBtn">Delete Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
       </div>
     </div>
   </footer>

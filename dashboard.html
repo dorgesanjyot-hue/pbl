@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard | Community Complaint &amp; Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
+      </div>
+      <div class="institution-meta">
+        <span>Helpline: 1800-555-0194</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link active" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>User Dashboard</span></div>
+      <h1 id="dashWelcomeTitle">Welcome to Your Citizen Dashboard</h1>
+      <p id="dashWelcomeSub">Manage your submitted complaints, receive real-time status notifications, and keep your profile updated.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Auth Gate when not signed in -->
+      <div class="card hidden" id="dashAuthGate" style="max-width: 560px; margin: 1rem auto; text-align: center;">
+        <span class="mono-pill">CITIZEN ACCESS REQUIRED</span>
+        <h2 style="margin-top: 0.75rem;">Sign In to View Your Dashboard</h2>
+        <p style="color: var(--text-muted);">Log in with your registered Citizen account to access your complaint statistics, status notifications, and profile settings.</p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.25rem;">
+          <a href="login.html" class="btn btn-primary">Go to Login Page</a>
+          <a href="register.html" class="btn btn-secondary">Register New Account</a>
+        </div>
+      </div>
+
+      <!-- Portal Shell -->
+      <div class="portal-shell hidden" id="dashPortalShell">
+        <aside class="portal-sidebar" aria-label="User Dashboard Navigation">
+          <div class="sidebar-profile">
+            <span class="sidebar-role-pill">Registered Citizen</span>
+            <strong id="sidebarUserName">Citizen</strong>
+            <small id="sidebarUserEmail"></small>
+          </div>
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-link active" data-dash-tab="overview">
+              <span>Dashboard</span>
+            </button>
+            <a href="report.html" class="sidebar-link">
+              <span>Submit Complaint</span>
+            </a>
+            <a href="my-complaints.html" class="sidebar-link">
+              <span>My Complaints</span>
+            </a>
+            <a href="track.html" class="sidebar-link">
+              <span>Track Complaint</span>
+            </a>
+            <button type="button" class="sidebar-link" data-dash-tab="notifications">
+              <span>Notifications</span>
+              <span class="notif-count-badge hidden" id="sidebarNotifBadge">0</span>
+            </button>
+            <button type="button" class="sidebar-link" data-dash-tab="profile">
+              <span>Profile</span>
+            </button>
+            <button type="button" class="sidebar-link sidebar-link-danger" id="sidebarLogoutBtn">
+              <span>Logout</span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="portal-main">
+          <!-- Tab: Overview -->
+          <section id="dashTabOverview" class="dash-panel">
+            <div class="stats-strip" style="margin-bottom: 1.25rem;">
+              <div class="stat-box">
+                <span class="stat-label">Total Complaints</span>
+                <strong class="stat-val" id="userStatTotal">0</strong>
+              </div>
+              <div class="stat-box stat-submitted">
+                <span class="stat-label">Pending Complaints</span>
+                <strong class="stat-val" id="userStatPending">0</strong>
+              </div>
+              <div class="stat-box stat-progress">
+                <span class="stat-label">In Progress</span>
+                <strong class="stat-val" id="userStatProgress">0</strong>
+              </div>
+              <div class="stat-box stat-resolved">
+                <span class="stat-label">Resolved</span>
+                <strong class="stat-val" id="userStatResolved">0</strong>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.2rem; margin: 0;">Recent Complaints</h2>
+                  <p class="tracker-sub">Track your latest reported issues and click View Details for full status history.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <a href="my-complaints.html" class="btn-outline-sm">View All</a>
+                  <a href="report.html" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;">+ Submit Complaint</a>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Complaint Title</th>
+                      <th>Category</th>
+                      <th>Submission Date</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRecentTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.25rem;">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.15rem; margin: 0;">Latest Notifications</h2>
+                  <p class="tracker-sub">Updates whenever your complaints are submitted, reviewed, assigned, or resolved.</p>
+                </div>
+                <button type="button" class="btn-outline-sm" id="dashViewAllNotifsBtn">Manage Notifications</button>
+              </div>
+              <div class="notif-list" id="dashPreviewNotifs"></div>
+            </div>
+          </section>
+
+          <!-- Tab: Notifications -->
+          <section id="dashTabNotifications" class="dash-panel hidden">
+            <div class="card">
+              <div class="admin-toolbar">
+                <div>
+                  <h2 style="font-size: 1.2rem; margin: 0;">Notifications Center</h2>
+                  <p class="tracker-sub">Real-time updates on your complaint status changes and department assignments.</p>
+                </div>
+                <button type="button" class="btn-outline-sm" id="markAllReadBtn">Mark All as Read</button>
+              </div>
+              <div class="notif-list" id="dashAllNotifs"></div>
+            </div>
+          </section>
+
+          <!-- Tab: Profile -->
+          <section id="dashTabProfile" class="dash-panel hidden">
+            <div class="card">
+              <div class="card-title-row">
+                <h2 style="font-size: 1.2rem; margin: 0;">Profile Settings</h2>
+                <span class="mono-pill">ACCOUNT DETAILS</span>
+              </div>
+              <form id="profileForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="profName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profEmail">Email Address</label>
+                    <input type="email" id="profEmail" disabled />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profMobile">Mobile Number <span class="req">*</span></label>
+                    <input type="tel" id="profMobile" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profPincode">Pincode</label>
+                    <input type="text" id="profPincode" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profAddress">Address</label>
+                    <input type="text" id="profAddress" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profCity">City</label>
+                    <input type="text" id="profCity" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                <p class="form-toast" id="profileToast" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Complaint Detail Modal -->
+  <div class="modal-backdrop hidden" id="complaintDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box" style="width: min(680px, 100%); max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Complaint Details</h3>
+        <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

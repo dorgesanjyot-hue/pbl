@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Track Issues | Community Complaint &amp; Problem Reporting System</title>
+  <title>Track Complaint | Community Complaint &amp; Problem Reporting System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +13,11 @@
   <div class="institution-bar">
     <div class="container institution-bar-inner">
       <div class="institution-text">
-        <span class="badge-pill">Zeal Education Society's</span>
-        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
       </div>
       <div class="institution-meta">
-        <span>Computer Engineering Department</span>
+        <span>Helpline: 1800-555-0194</span>
         <span class="dot-sep" aria-hidden="true">•</span>
         <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
       </div>
@@ -34,8 +34,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>CivicResolve</strong>
-          <small>Community Reporting Portal</small>
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
         </span>
       </a>
 
@@ -45,10 +45,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
-        <a href="track.html" class="nav-link active">Track Issues</a>
-        <a href="admin.html" class="nav-link">Admin Panel</a>
-        <a href="about.html" class="nav-link">About Project</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link active">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
         <div class="nav-auth-group">
           <span class="auth-user-pill hidden" id="navUserBadge"></span>
           <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
@@ -61,17 +64,33 @@
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Track Issues</span></div>
-      <h1>Track Community Complaints</h1>
-      <p>Search by Tracking ID, location, reporter, or keyword, and filter by status or category.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Track Complaint</span></div>
+      <h1>Track Your Complaint Status</h1>
+      <p>Enter your Complaint ID to inspect the 4-stage visual progress timeline, assigned department, and official remarks.</p>
     </div>
   </section>
 
   <main class="section">
     <div class="container">
+      <!-- Dedicated ID Lookup & Visual Progress Timeline -->
+      <div class="card" style="margin-bottom: 1.75rem;">
+        <div class="card-title-row">
+          <h2 style="font-size: 1.2rem; margin: 0;">Track by Complaint ID</h2>
+          <span class="mono-pill">LIVE STATUS TIMELINE</span>
+        </div>
+
+        <form id="trackByIdForm" class="quick-track-form" style="margin-top: 0.75rem;">
+          <input type="search" id="trackIdInput" placeholder="Enter Complaint ID (e.g., CR-2026-1001, CR-2026-1002)" required />
+          <button type="submit" class="btn btn-primary">Track Status</button>
+        </form>
+
+        <div id="trackSpotlightResult"></div>
+      </div>
+
+      <!-- Public Complaints Directory -->
       <div class="stats-strip">
         <div class="stat-box">
-          <span class="stat-label">Total Reports</span>
+          <span class="stat-label">Total Complaints</span>
           <strong class="stat-val" id="statTotal">0</strong>
         </div>
         <div class="stat-box stat-submitted">
@@ -89,26 +108,35 @@
       </div>
 
       <div class="card">
+        <div class="card-title-row">
+          <h2 style="font-size: 1.2rem; margin: 0;">Browse All Public Complaints</h2>
+          <span class="tracker-sub">Click any complaint to inspect its timeline above</span>
+        </div>
+
         <div class="tracker-controls">
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="searchInput" placeholder="Search Tracking ID (e.g. ZC-2026-101), location, or issue..." />
+            <input type="search" id="searchInput" placeholder="Search by ID, title, city, location, or category..." />
           </div>
 
-          <select id="categoryFilter" aria-label="Filter by category" style="width: auto; min-width: 190px;">
+          <select id="categoryFilter" aria-label="Filter by category" style="width: auto; min-width: 210px;">
             <option value="All">All Categories</option>
-            <option value="Broken Lights">Broken Lights</option>
-            <option value="Water Leakage">Water Leakage</option>
-            <option value="Waste Collection">Waste Collection</option>
-            <option value="Road Damage">Road Damage</option>
-            <option value="Campus Maintenance">Campus Maintenance</option>
+            <option value="Road and Transportation">Road and Transportation</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Garbage and Waste Management">Garbage and Waste Management</option>
+            <option value="Drainage and Sewage">Drainage and Sewage</option>
+            <option value="Street Lights">Street Lights</option>
+            <option value="Public Safety">Public Safety</option>
             <option value="Sanitation">Sanitation</option>
-            <option value="Noise Concern">Noise Concern</option>
+            <option value="Noise Pollution">Noise Pollution</option>
+            <option value="Other Issues">Other Issues</option>
           </select>
 
           <div class="filter-pills" id="statusFilters" role="group" aria-label="Filter complaints by status">
             <button type="button" class="filter-btn active" data-status="All">All</button>
             <button type="button" class="filter-btn" data-status="Submitted">Submitted</button>
+            <button type="button" class="filter-btn" data-status="Under Review">Under Review</button>
             <button type="button" class="filter-btn" data-status="In Progress">In Progress</button>
             <button type="button" class="filter-btn" data-status="Resolved">Resolved</button>
           </div>
@@ -120,15 +148,44 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-thankyou">
-        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
-        <h2>Community Complaint &amp; Problem Reporting System</h2>
-        <p>Group 35 • Computer Engineering Department</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta">
-        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
-        <p>Academic Year 2026–2027 • Semester I</p>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
       </div>
     </div>
   </footer>

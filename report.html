@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Report an Issue | Community Complaint &amp; Problem Reporting System</title>
+  <title>Submit Complaint | Community Complaint &amp; Problem Reporting System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +13,11 @@
   <div class="institution-bar">
     <div class="container institution-bar-inner">
       <div class="institution-text">
-        <span class="badge-pill">Zeal Education Society's</span>
-        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
       </div>
       <div class="institution-meta">
-        <span>Computer Engineering Department</span>
+        <span>Helpline: 1800-555-0194</span>
         <span class="dot-sep" aria-hidden="true">•</span>
         <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
       </div>
@@ -34,8 +34,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>CivicResolve</strong>
-          <small>Community Reporting Portal</small>
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
         </span>
       </a>
 
@@ -45,10 +45,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
-        <a href="track.html" class="nav-link">Track Issues</a>
-        <a href="admin.html" class="nav-link">Admin Panel</a>
-        <a href="about.html" class="nav-link">About Project</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
         <div class="nav-auth-group">
           <span class="auth-user-pill hidden" id="navUserBadge"></span>
           <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
@@ -61,9 +64,9 @@
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Report Issue</span></div>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Submit Complaint</span></div>
       <h1>Submit a Community Complaint</h1>
-      <p>Fill out the issue details below with category, exact location, description, and an optional photo so administrators can review and resolve it.</p>
+      <p>Provide accurate location details, category, priority, and optional photographic evidence so the responsible municipal team can take prompt action.</p>
     </div>
   </section>
 
@@ -77,102 +80,135 @@
 
         <form id="complaintForm" novalidate>
           <div class="form-group">
-            <label for="cTitle">Issue Title <span class="req">*</span></label>
-            <input type="text" id="cTitle" placeholder="e.g., Streetlight flickering near Main Gate" required />
+            <label for="cTitle">Complaint Title <span class="req">*</span></label>
+            <input type="text" id="cTitle" placeholder="e.g., Street light outage near Oakwood Park gate" required />
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="cCategory">Category <span class="req">*</span></label>
+              <label for="cCategory">Complaint Category <span class="req">*</span></label>
               <select id="cCategory" required>
-                <option value="Broken Lights">Broken Lights</option>
-                <option value="Water Leakage">Water Leakage</option>
-                <option value="Waste Collection">Waste Collection</option>
-                <option value="Road Damage">Road Damage</option>
-                <option value="Campus Maintenance">Campus Maintenance</option>
+                <option value="Road and Transportation">Road and Transportation</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Garbage and Waste Management">Garbage and Waste Management</option>
+                <option value="Drainage and Sewage">Drainage and Sewage</option>
+                <option value="Street Lights">Street Lights</option>
+                <option value="Public Safety">Public Safety</option>
                 <option value="Sanitation">Sanitation</option>
-                <option value="Noise Concern">Noise Concern</option>
+                <option value="Noise Pollution">Noise Pollution</option>
+                <option value="Other Issues">Other Issues</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="cContext">Community / Area <span class="req">*</span></label>
-              <select id="cContext" required>
-                <option value="College Campus">College Campus</option>
-                <option value="Residential Society">Residential Society</option>
-                <option value="Local Community">Local Community</option>
-                <option value="Municipal Support Desk">Municipal Support Desk</option>
+              <label for="cPriority">Priority Level <span class="req">*</span></label>
+              <select id="cPriority" required>
+                <option value="Low">Low — Routine maintenance</option>
+                <option value="Medium" selected>Medium — Standard attention</option>
+                <option value="High">High — Urgent safety / civic hazard</option>
               </select>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="cLocation">Exact Location <span class="req">*</span></label>
-            <input type="text" id="cLocation" placeholder="e.g., ZCOER Building B, 2nd Floor Corridor" required />
+            <label for="cDescription">Complaint Description <span class="req">*</span></label>
+            <textarea id="cDescription" rows="4" placeholder="Describe the issue clearly, how long it has persisted, and any public impact..." required></textarea>
           </div>
 
           <div class="form-group">
-            <label for="cDescription">Problem Description <span class="req">*</span></label>
-            <textarea id="cDescription" rows="4" placeholder="Describe what happened, how long it has persisted, and any safety impact..." required></textarea>
+            <label for="cLocation">Location / Full Address <span class="req">*</span></label>
+            <input type="text" id="cLocation" placeholder="e.g., 24 Maple Street, Near Westgate Bus Stop" required />
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="cReporter">Reporter Name</label>
-              <input type="text" id="cReporter" placeholder="Optional (auto-filled if logged in)" />
+              <label for="cCity">City <span class="req">*</span></label>
+              <input type="text" id="cCity" placeholder="e.g., Metro City" required />
             </div>
             <div class="form-group">
-              <label for="cPhoto">Optional Photo Evidence</label>
+              <label for="cPincode">Pincode <span class="req">*</span></label>
+              <input type="text" id="cPincode" placeholder="e.g., 400002" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cIncidentDate">Date of Incident <span class="req">*</span></label>
+              <input type="date" id="cIncidentDate" required />
+            </div>
+            <div class="form-group">
+              <label for="cContact">Contact Number <span class="req">*</span></label>
+              <input type="tel" id="cContact" placeholder="10-digit mobile number" maxlength="15" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cReporter">Citizen / Reporter Name</label>
+              <input type="text" id="cReporter" placeholder="Auto-filled when logged in" />
+            </div>
+            <div class="form-group">
+              <label for="cPhoto">Upload Image or Evidence (Optional)</label>
               <input type="file" id="cPhoto" accept="image/*" />
             </div>
           </div>
 
           <div id="photoPreviewWrap" class="photo-preview hidden">
-            <img id="photoPreviewImg" alt="Uploaded complaint attachment preview" />
-            <button type="button" id="clearPhotoBtn" class="btn-link-sm">Remove photo</button>
+            <img id="photoPreviewImg" alt="Uploaded complaint evidence preview" />
+            <div>
+              <strong style="display: block; font-size: 0.84rem;">Evidence Attached</strong>
+              <button type="button" id="clearPhotoBtn" class="btn-link-sm">Remove image</button>
+            </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Submit Complaint</button>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Complaint</button>
+            <button type="reset" class="btn btn-secondary" id="resetComplaintFormBtn">Reset</button>
+          </div>
           <p class="form-toast" id="formToast" role="status" aria-live="polite"></p>
         </form>
 
         <div class="success-banner hidden" id="reportSuccessBanner">
           <div>
             <strong>Complaint Submitted Successfully!</strong>
-            <span>Your Tracking ID is <code id="createdTicketId">ZC-2026-105</code>.</span>
+            <span>Your unique Complaint ID is <code id="createdTicketId">CR-2026-1006</code>. Save this ID for tracking.</span>
           </div>
-          <a href="track.html" class="btn btn-primary" id="trackCreatedLink">Track Status →</a>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <a href="track.html" class="btn btn-primary" id="trackCreatedLink">Track Status →</a>
+            <a href="dashboard.html" class="btn btn-secondary">User Dashboard</a>
+          </div>
         </div>
       </div>
 
       <aside class="card">
-        <h3>Guidelines for Faster Resolution</h3>
+        <h3>Submission Guidelines</h3>
         <ul class="check-list" style="margin-top: 1rem;">
           <li>
             <span class="check-icon" aria-hidden="true">1</span>
             <div>
-              <strong>Choose Accurate Category</strong>
-              <p>Selecting the right category routes the ticket to the appropriate maintenance team.</p>
+              <strong>Select Accurate Category</strong>
+              <p>Your report is automatically routed to the corresponding civic department.</p>
             </div>
           </li>
           <li>
             <span class="check-icon" aria-hidden="true">2</span>
             <div>
-              <strong>Mention Clear Landmarks</strong>
-              <p>Include wing, floor, room number, or street landmark in the location field.</p>
+              <strong>Complete Address &amp; Pincode</strong>
+              <p>Provide street names, landmarks, city, and pincode so field crews locate the site rapidly.</p>
             </div>
           </li>
           <li>
             <span class="check-icon" aria-hidden="true">3</span>
             <div>
-              <strong>Attach a Photo (Optional)</strong>
-              <p>Visual evidence helps administrators verify severity immediately.</p>
+              <strong>Attach Clear Photo Evidence</strong>
+              <p>Optional images (JPG, PNG, WEBP up to 3 MB) accelerate verification and resolution.</p>
             </div>
           </li>
           <li>
             <span class="check-icon" aria-hidden="true">4</span>
             <div>
-              <strong>Save Your Tracking ID</strong>
-              <p>Use your generated <code>ZC-2026-XXX</code> code on the <a href="track.html" style="color: var(--primary); font-weight: 600;">Track Issues</a> page.</p>
+              <strong>Receive Instant Notifications</strong>
+              <p>Logged-in citizens receive dashboard notifications whenever an administrator updates status.</p>
             </div>
           </li>
         </ul>
@@ -181,15 +217,44 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-thankyou">
-        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
-        <h2>Community Complaint &amp; Problem Reporting System</h2>
-        <p>Group 35 • Computer Engineering Department</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta">
-        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041</p>
-        <p>Academic Year 2026–2027 • Semester I</p>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
       </div>
     </div>
   </footer>

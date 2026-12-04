@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Community Complaint &amp; Problem Reporting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <div class="institution-bar">
+    <div class="container institution-bar-inner">
+      <div class="institution-text">
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
+      </div>
+      <div class="institution-meta">
+        <span>Helpline: 1800-555-0194</span>
+        <span class="dot-sep" aria-hidden="true">•</span>
+        <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link active">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
+        <div class="nav-auth-group">
+          <span class="auth-user-pill hidden" id="navUserBadge"></span>
+          <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
+          <a href="register.html" class="btn-outline-sm" id="navRegisterLink">Register</a>
+          <button type="button" class="btn-outline-sm hidden" id="navLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact Us</span></div>
+      <h1>Contact Support Team</h1>
+      <p>Have a question about an existing complaint, escalation, or portal access? Reach out to our citizen support desk.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container contact-grid">
+      <div class="card">
+        <div class="card-title-row">
+          <h2>Send Us a Message</h2>
+          <span class="mono-pill">SUPPORT DESK</span>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Full Name <span class="req">*</span></label>
+              <input type="text" id="contactName" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="contactEmail" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject">Subject <span class="req">*</span></label>
+            <input type="text" id="contactSubject" placeholder="e.g., Follow-up on Complaint CR-2026-1001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Message <span class="req">*</span></label>
+            <textarea id="contactMessage" rows="5" placeholder="Describe your inquiry or feedback in detail..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-toast" id="contactToast" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="contact-info-cards">
+        <div class="contact-info-card">
+          <div class="contact-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.2rem;">Support Email</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--primary); font-weight: 600;">support@civicportal.org</p>
+            <small style="color: var(--text-soft);">Average response within 24 business hours</small>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.2rem;">Citizen Helpline</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--navy); font-weight: 600;">+1 (800) 555-0194</p>
+            <small style="color: var(--text-soft);">Monday – Saturday, 8:00 AM – 8:00 PM</small>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.2rem;">Municipal Grievance Office</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">Civic Services Complex, 120 Central Avenue, Suite 400, Metro City – 400001</p>
+          </div>
+        </div>
+
+        <div class="info-callout" style="margin-top: 0;">
+          <strong>Need to report an active neighborhood problem?</strong> Use our <a href="report.html" style="text-decoration: underline; font-weight: 700;">Submit Complaint Form</a> to receive an instant Tracking ID.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

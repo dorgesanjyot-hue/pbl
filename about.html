@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Project | Community Complaint &amp; Problem Reporting System</title>
+  <title>About Us | Community Complaint &amp; Problem Reporting System</title>
+  <meta name="description" content="Learn how the Community Complaint & Problem Reporting System empowers citizens and local authorities to resolve neighborhood grievances transparently." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,11 +14,11 @@
   <div class="institution-bar">
     <div class="container institution-bar-inner">
       <div class="institution-text">
-        <span class="badge-pill">Zeal Education Society's</span>
-        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
       </div>
       <div class="institution-meta">
-        <span>Computer Engineering Department</span>
+        <span>Helpline: 1800-555-0194</span>
         <span class="dot-sep" aria-hidden="true">•</span>
         <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
       </div>
@@ -34,8 +35,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>CivicResolve</strong>
-          <small>Community Reporting Portal</small>
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
         </span>
       </a>
 
@@ -45,10 +46,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
-        <a href="track.html" class="nav-link">Track Issues</a>
-        <a href="admin.html" class="nav-link">Admin Panel</a>
-        <a href="about.html" class="nav-link active">About Project</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
         <div class="nav-auth-group">
           <span class="auth-user-pill hidden" id="navUserBadge"></span>
           <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
@@ -60,83 +64,60 @@
   </header>
 
   <section class="page-banner">
-    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
-      <div>
-        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About Project (PBL / Seminar)</span></div>
-        <h1>Project Documentation &amp; Architecture</h1>
-        <p>PBL / Seminar Presentation • Academic Year 2026–2027 • Semester I • Computer Engineering Department</p>
-      </div>
-      <button type="button" class="btn btn-white" id="openTeamModalBtn">Edit Group 35 Details</button>
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About Platform</span></div>
+      <h1>About the Public Grievance Platform</h1>
+      <p>Connecting citizens, municipal departments, and support teams through a single transparent complaint resolution portal.</p>
     </div>
   </section>
 
   <main>
-    <!-- Team Card -->
-    <section class="section" style="padding-bottom: 1.5rem;">
-      <div class="container">
-        <div class="team-card">
-          <div class="team-item">
-            <span class="team-label">Presented By</span>
-            <strong id="displayGroupName">Group 35</strong>
-          </div>
-          <div class="team-item">
-            <span class="team-label">Students &amp; Roll Numbers</span>
-            <strong id="displayStudents">[Add group details]</strong>
-          </div>
-          <div class="team-item">
-            <span class="team-label">Guided By</span>
-            <strong id="displayGuide">Prof. [Faculty Name]</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 & 02 Objectives -->
-    <section class="section" style="padding-top: 2rem;">
+    <!-- Mission & Core Commitments -->
+    <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">02 • OBJECTIVE</span>
-          <h2>The Goals of the Proposed System</h2>
-          <p class="section-lead">Five core objectives guiding the design of the Community Complaint &amp; Problem Reporting System.</p>
+          <span class="section-number">OUR MISSION</span>
+          <h2>Accountable Civic Governance Through Digital Transparency</h2>
+          <p class="section-lead">Every resident deserves a fast, reliable way to report neighborhood issues and follow their resolution without guesswork.</p>
         </div>
 
         <div class="objectives-grid">
           <article class="obj-card">
             <span class="obj-num">01</span>
-            <h3>Easy Reporting</h3>
-            <p>Provide a clear form for residents to submit community problems online.</p>
+            <h3>Accessible Reporting</h3>
+            <p>Submit complaints anytime from desktop or mobile with clear categories and photo evidence.</p>
           </article>
           <article class="obj-card">
             <span class="obj-num">02</span>
-            <h3>Track Progress</h3>
-            <p>Let users view whether a complaint is Submitted, In Progress, or Resolved.</p>
+            <h3>Live Status Timeline</h3>
+            <p>Follow each grievance across Submitted, Under Review, In Progress, and Resolved stages.</p>
           </article>
           <article class="obj-card">
             <span class="obj-num">03</span>
-            <h3>Centralized Records</h3>
-            <p>Store reports in one database for easier search and management.</p>
+            <h3>Department Routing</h3>
+            <p>Complaints are routed to specialized teams such as Water, Roads, Electricity, and Sanitation.</p>
           </article>
           <article class="obj-card">
             <span class="obj-num">04</span>
-            <h3>Better Communication</h3>
-            <p>Help administrators review issues and keep status information updated.</p>
+            <h3>Direct Updates</h3>
+            <p>Administrators post official remarks and trigger instant dashboard notifications for residents.</p>
           </article>
           <article class="obj-card">
             <span class="obj-num">05</span>
-            <h3>Accountability</h3>
-            <p>Maintain complaint details and dates to support reliable follow-up.</p>
+            <h3>Data-Driven Insights</h3>
+            <p>Analytics help local authorities identify recurring neighborhood hotspots and prioritize resources.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03 Problem Statement -->
+    <!-- Challenges Solved -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">03 • PROBLEM STATEMENT</span>
-          <h2>Why a Dedicated Reporting System is Useful</h2>
-          <p class="section-lead">In many communities, reporting and following up on local problems can be slow or unclear.</p>
+          <span class="section-number">SERVICE TRANSFORMATION</span>
+          <h2>Replacing Fragmented Channels With Unified Resolution</h2>
+          <p class="section-lead">Traditional reporting often leaves citizens uncertain. Our platform establishes clear accountability.</p>
         </div>
 
         <div class="problem-grid">
@@ -144,254 +125,139 @@
             <article class="challenge-card">
               <div class="challenge-icon">01</div>
               <div>
-                <h3>Scattered Reporting</h3>
-                <p>Issues may be reported through calls, visits, or informal messages.</p>
+                <h3>Centralized Intake</h3>
+                <p>No more scattered phone calls or lost paper logs — every report is securely indexed with a Complaint ID.</p>
               </div>
             </article>
             <article class="challenge-card">
               <div class="challenge-icon">02</div>
               <div>
-                <h3>Limited Visibility</h3>
-                <p>Residents may not know whether a complaint has been received or acted on.</p>
+                <h3>Verified Audit Trail</h3>
+                <p>Every department transfer, status update, and field remark is timestamped in the complaint history.</p>
               </div>
             </article>
             <article class="challenge-card">
               <div class="challenge-icon">03</div>
               <div>
-                <h3>Manual Records</h3>
-                <p>Paper-based or separate records can be difficult to organize and search.</p>
+                <h3>Priority Escalation</h3>
+                <p>High-priority public safety, water, and electrical hazards are surfaced immediately to administrators.</p>
               </div>
             </article>
             <article class="challenge-card">
               <div class="challenge-icon">04</div>
               <div>
-                <h3>Delayed Follow-Up</h3>
-                <p>Without clear status updates, complaints may be forgotten or duplicated.</p>
+                <h3>Citizen Feedback Loop</h3>
+                <p>Residents receive timely notifications and can verify resolutions directly from their personal dashboard.</p>
               </div>
             </article>
           </div>
 
           <aside class="solution-banner">
-            <span class="solution-badge">PROPOSED SOLUTION</span>
-            <h3>One Online Place to Submit, Organize &amp; Track Community Complaints</h3>
-            <p>A unified PHP &amp; MySQL web application connecting residents and administrators with live status visibility.</p>
+            <span class="solution-badge">CITIZEN SERVICE CHARTER</span>
+            <h3>Committed to Responsive, Measurable Neighborhood Care</h3>
+            <p>Our support team and municipal partners review new submissions daily and maintain transparent communication until resolution.</p>
             <div class="solution-metrics">
-              <div><strong>1 Portal</strong><span>Unified intake</span></div>
-              <div><strong>3 Statuses</strong><span>Clear lifecycle</span></div>
-              <div><strong>Zero Paper</strong><span>Central DB</span></div>
+              <div><strong>24/7</strong><span>Online Intake</span></div>
+              <div><strong>4 Stages</strong><span>Clear Timeline</span></div>
+              <div><strong>10+</strong><span>Civic Services</span></div>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- 04 Requirements -->
+    <!-- Supported Municipal Departments -->
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">04 • SOFTWARE &amp; HARDWARE REQUIREMENTS</span>
-          <h2>Tools Needed to Develop and Run the Project</h2>
+          <span class="section-number">DEPARTMENTS</span>
+          <h2>Partner Municipal &amp; Service Departments</h2>
+          <p class="section-lead">Complaints are assigned to dedicated operational units based on category and location.</p>
         </div>
 
-        <div class="req-grid">
-          <div class="card req-card">
-            <div class="req-header">
-              <h3>Software Requirements</h3>
-            </div>
-            <dl class="spec-list">
-              <div><dt>Operating System</dt><dd>Windows / Linux</dd></div>
-              <div><dt>Code Editor</dt><dd>Visual Studio Code</dd></div>
-              <div><dt>Local Server</dt><dd>XAMPP (Apache)</dd></div>
-              <div><dt>Database</dt><dd>MySQL / MariaDB</dd></div>
-              <div><dt>Server-Side Language</dt><dd>PHP</dd></div>
-              <div><dt>Front End</dt><dd>HTML, CSS, JavaScript</dd></div>
-              <div><dt>Browser</dt><dd>Chrome, Edge, or Firefox</dd></div>
-            </dl>
+        <div class="apps-grid">
+          <article class="app-card">
+            <span class="app-num">DEPT 01</span>
+            <h3>Roads &amp; Public Works</h3>
+            <p>Handles pothole repairs, pavement restoration, damaged signage, and road safety barriers.</p>
+            <div class="app-tags"><span>Road Repair</span><span>Traffic Safety</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">DEPT 02</span>
+            <h3>Water &amp; Sewerage Board</h3>
+            <p>Resolves pipeline leaks, supply interruptions, storm drain blockages, and sewage overflows.</p>
+            <div class="app-tags"><span>Water Supply</span><span>Drainage</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">DEPT 03</span>
+            <h3>Electricity &amp; Street Lighting</h3>
+            <p>Maintains street lamps, public area lighting, exposed cables, and power distribution faults.</p>
+            <div class="app-tags"><span>Street Lights</span><span>Power Grid</span></div>
+          </article>
+          <article class="app-card">
+            <span class="app-num">DEPT 04</span>
+            <h3>Sanitation &amp; Safety</h3>
+            <p>Manages waste collection routes, neighborhood sanitation, noise control, and public safety hazards.</p>
+            <div class="app-tags"><span>Waste Mgmt</span><span>Public Safety</span></div>
+          </article>
+        </div>
+
+        <div class="cta-strip" style="margin-top: 2.5rem;">
+          <div>
+            <h2>Have a Community Issue to Report?</h2>
+            <p>Submit your complaint online in under two minutes or contact our Support Team for guidance.</p>
           </div>
-
-          <div class="card req-card">
-            <div class="req-header">
-              <h3>Hardware Requirements</h3>
-            </div>
-            <dl class="spec-list">
-              <div><dt>System</dt><dd>Laptop or desktop computer</dd></div>
-              <div><dt>Memory (RAM)</dt><dd>Minimum 4 GB RAM recommended</dd></div>
-              <div><dt>Processor</dt><dd>Dual-core processor or better</dd></div>
-              <div><dt>Storage</dt><dd>Around 1 GB free space for tools and files</dd></div>
-              <div><dt>Peripherals</dt><dd>Keyboard, mouse, and display</dd></div>
-              <div><dt>Network</dt><dd>Internet connection for research and updates</dd></div>
-            </dl>
+          <div class="cta-actions">
+            <a href="report.html" class="btn btn-white">Submit a Complaint</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Us</a>
           </div>
-        </div>
-
-        <div class="info-callout">
-          <strong>Classroom Demonstration:</strong> For a classroom demonstration, the system can run locally on a single computer using <strong>XAMPP</strong>.
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Architecture -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-number">05 • ARCHITECTURE / MODEL</span>
-          <h2>High-Level Flow of the Web Application</h2>
-          <p class="section-lead">Click any tier below to inspect its role in the 3-tier system.</p>
-        </div>
-
-        <div class="arch-diagram">
-          <button type="button" class="arch-tier active" data-tier="user">
-            <span class="tier-tag">TIER 01 • USER SIDE</span>
-            <h3>Resident / Admin</h3>
-            <p class="tier-tech">Uses a Web Browser</p>
-            <p class="tier-desc">Interacts with Home, Login, Register, Report, Track, and Admin pages.</p>
-          </button>
-
-          <div class="arch-connector" aria-hidden="true">
-            <span class="conn-top">Request →</span>
-            <span class="conn-bot">← Response</span>
-          </div>
-
-          <button type="button" class="arch-tier" data-tier="app">
-            <span class="tier-tag">TIER 02 • APPLICATION SIDE</span>
-            <h3>PHP Application</h3>
-            <p class="tier-tech">Login, Submit, Track, Update</p>
-            <p class="tier-desc">Validates input, manages sessions, handles image uploads, and queries MySQL.</p>
-          </button>
-
-          <div class="arch-connector" aria-hidden="true">
-            <span class="conn-top">Query / Save →</span>
-            <span class="conn-bot">← Data Result</span>
-          </div>
-
-          <button type="button" class="arch-tier" data-tier="data">
-            <span class="tier-tag">TIER 03 • DATA SIDE</span>
-            <h3>MySQL Database</h3>
-            <p class="tier-tech">Users &amp; Complaints</p>
-            <p class="tier-desc">Stores normalized user accounts, complaint tickets, remarks, and timestamps.</p>
-          </button>
-        </div>
-
-        <div class="arch-detail-bar" id="archDetailBar">
-          <strong>User Side (Presentation Layer):</strong> Residents and administrators access the platform via Chrome, Edge, or Firefox. HTML, CSS, and JavaScript render forms, tracking cards, and live filters, sending HTTP requests to the PHP backend.
-        </div>
-
-        <div class="workflow-panel">
-          <h3>Typical Complaint Workflow</h3>
-          <div class="workflow-steps">
-            <div class="wf-step"><span class="wf-num">1</span><strong>Register / Login</strong><p>Resident or Admin authenticates securely.</p></div>
-            <div class="wf-step"><span class="wf-num">2</span><strong>Submit Complaint</strong><p>User submits issue details and optional photo.</p></div>
-            <div class="wf-step"><span class="wf-num">3</span><strong>Admin Reviews</strong><p>Admin inspects ticket in the Admin Panel.</p></div>
-            <div class="wf-step"><span class="wf-num">4</span><strong>Status Updated</strong><p>Status updates in MySQL &amp; Tracker.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 Advantages & Disadvantages -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-number">07 • ADVANTAGES &amp; DISADVANTAGES</span>
-          <h2>Strengths &amp; Limitations</h2>
-        </div>
-
-        <div class="eval-grid">
-          <div class="card eval-card">
-            <div class="eval-header"><span class="eval-badge pros-badge">ADVANTAGES</span><h3>Key Strengths</h3></div>
-            <ul>
-              <li>Reports are stored in one centralized place.</li>
-              <li>Users can check complaint status anytime.</li>
-              <li>Search and follow-up become much easier.</li>
-              <li>Reduces dependence on paper records.</li>
-              <li>Can be extended with notifications and maps.</li>
-            </ul>
-          </div>
-          <div class="card eval-card">
-            <div class="eval-header"><span class="eval-badge cons-badge">LIMITATIONS</span><h3>Considerations</h3></div>
-            <ul>
-              <li>Requires access to a device and internet/local network.</li>
-              <li>Incorrect or incomplete reports may be submitted.</li>
-              <li>Administrators must review reports regularly.</li>
-              <li>Personal data needs suitable security and access control.</li>
-              <li>A real deployment needs hosting and maintenance.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 Conclusion & 09 References -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-number">08 &amp; 09 • CONCLUSION &amp; REFERENCES</span>
-          <h2>Summary, Future Scope &amp; Documentation</h2>
-        </div>
-
-        <div class="conclusion-grid" style="margin-bottom: 1.5rem;">
-          <article class="conc-card"><h3>Easy to Use</h3><p>A simple web interface lets users submit and track complaints.</p></article>
-          <article class="conc-card"><h3>Organized Data</h3><p>PHP and MySQL support structured storage and administration.</p></article>
-          <article class="conc-card"><h3>Future Scope</h3><p>Email alerts, maps, analytics, and mobile-friendly access can be added.</p></article>
-        </div>
-
-        <div class="outcome-banner" style="margin-bottom: 2rem;">
-          <span class="outcome-label">EXPECTED OUTCOME</span>
-          <p>Clearer complaint records, easier follow-up, and better visibility of progress.</p>
-        </div>
-
-        <div class="refs-grid">
-          <a href="https://www.php.net/manual/en/" target="_blank" rel="noopener noreferrer" class="ref-card"><div><strong>PHP Manual</strong><span>https://www.php.net/manual/en/</span></div><span class="ext-arrow">↗</span></a>
-          <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer" class="ref-card"><div><strong>MySQL Documentation</strong><span>https://dev.mysql.com/doc/</span></div><span class="ext-arrow">↗</span></a>
-          <a href="https://www.apachefriends.org/" target="_blank" rel="noopener noreferrer" class="ref-card"><div><strong>Apache Friends – XAMPP</strong><span>https://www.apachefriends.org/</span></div><span class="ext-arrow">↗</span></a>
-          <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="ref-card"><div><strong>MDN Web Docs – HTML, CSS &amp; JS</strong><span>https://developer.mozilla.org/</span></div><span class="ext-arrow">↗</span></a>
-          <a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener noreferrer" class="ref-card"><div><strong>Visual Studio Code Docs</strong><span>https://code.visualstudio.com/docs</span></div><span class="ext-arrow">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-thankyou">
-        <span class="footer-badge">THANK YOU!</span>
-        <h2>Community Complaint &amp; Problem Reporting System</h2>
-        <p>Questions &amp; suggestions are welcome.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta">
-        <p><strong>Group 35</strong> • Computer Engineering Department</p>
-        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041 | India</p>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
       </div>
     </div>
   </footer>
-
-  <!-- Edit Group Modal -->
-  <div class="modal-backdrop hidden" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="teamModalTitle">Customize Presentation Details</h3>
-        <button type="button" class="modal-close" id="closeTeamModalBtn" aria-label="Close modal">&times;</button>
-      </div>
-      <form id="teamForm">
-        <div class="form-group">
-          <label for="inputGroup">Group Number / Name</label>
-          <input type="text" id="inputGroup" value="Group 35" required />
-        </div>
-        <div class="form-group">
-          <label for="inputStudents">Student Names &amp; Roll Numbers</label>
-          <textarea id="inputStudents" rows="3" placeholder="e.g., 1. Name (Roll 3501), 2. Name (Roll 3502)..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="inputGuide">Guided By (Faculty Name)</label>
-          <input type="text" id="inputGuide" placeholder="e.g., Prof. A. B. Sharma" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="cancelTeamBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Details</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>

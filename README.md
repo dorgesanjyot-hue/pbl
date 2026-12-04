@@ -1,8 +1,6 @@
 # Community Complaint & Problem Reporting System
 
-**Zeal Education Society's Zeal College of Engineering and Research, Narhe, Pune – 411041 | India**  
-**Computer Engineering Department — PBL / Seminar Presentation (AY 2026–2027, Semester I)**  
-**Presented by:** Group 35
+A modern, full-stack public grievance management platform enabling citizens to report neighborhood problems, track complaint resolution timelines, receive status notifications, and empower local authorities with department routing, analytics, and CSV reporting.
 
 ---
 
@@ -10,43 +8,49 @@
 
 ```text
 community-complaint-system/
-├── index.html             # Home page (summary stats, quick tracking lookup, recent issues)
-├── login.html             # Resident & Admin login page
-├── register.html          # New Resident registration page
-├── report.html            # Submit / Register a new complaint (with optional photo)
-├── track.html             # Search & filter complaints by ID, category, and status
-├── admin.html             # Administrator review dashboard (update status, remarks, delete)
-├── about.html             # PBL / Seminar documentation (Objectives, Architecture, References)
-├── styles.css             # Shared responsive styles across all pages
-├── app.js                 # Multi-page logic (Demo Mode via localStorage + Live PHP/MySQL Mode)
+├── index.html             # Public homepage (hero, live stats, how it works, 10 categories, FAQ)
+├── about.html             # Platform mission, service charter, and municipal departments
+├── contact.html           # Support Team contact form and civic helpline details
+├── login.html             # Citizen & Administrator login (email/mobile, show/hide password)
+├── register.html          # Citizen registration (name, email, mobile, address, city, pincode)
+├── dashboard.html         # Citizen dashboard (stats, recent table, notifications, profile)
+├── report.html            # Detailed complaint submission form with photo evidence preview
+├── track.html             # Complaint ID lookup with 4-stage visual progress timeline
+├── my-complaints.html     # Logged-in citizen's complaints (search, category/status filter, sort)
+├── admin.html             # Administrator console (queue, departments, categories, users, analytics, CSV)
+├── styles.css             # Responsive Navy Blue, Royal Blue, White & Light Blue design system
+├── app.js                 # Multi-page application logic (Demo Mode + Live PHP/MySQL Mode)
 ├── README.md              # Setup & usage guide
 ├── database/
-│   └── schema.sql         # MySQL/MariaDB tables & sample seed data
+│   └── schema.sql         # MySQL/MariaDB schema & sample seed records
 ├── php/
 │   ├── config.php         # Database credentials & upload settings
-│   ├── db.php             # PDO connection & JSON/session helpers
-│   ├── auth.php           # Register, login, logout & session API
-│   └── complaints.php     # List, search, submit (with photo), update status & delete API
-└── uploads/               # Stores uploaded complaint images (in PHP/XAMPP mode)
+│   ├── db.php             # PDO connection, session, auth & JSON helpers
+│   ├── auth.php           # Register, login (email/mobile), profile update, logout API
+│   ├── complaints.php     # List, filter, track, submit (with photo), update status & delete API
+│   ├── notifications.php  # Fetch and mark-read user notifications API
+│   ├── admin.php          # Categories, departments, user directory, analytics & CSV export API
+│   └── contact.php        # Contact Us inquiry submission API
+└── uploads/               # Uploaded complaint evidence images (PHP/XAMPP mode)
 ```
 
 ---
 
-## Option 1: Instant Preview (No Server Required)
-1. Double-click `index.html` to open the Home page in Chrome, Edge, or Firefox.
-2. Navigate between **Home**, **Report Issue**, **Track Issues**, **Admin Panel**, **Login**, **Register**, and **About Project**.
-3. Everything runs seamlessly in **Demo Mode (Browser Storage)** using `localStorage`.
+## Option 1: Instant Preview (Demo Mode — Browser Storage)
+1. Serve or open `index.html` in Chrome, Edge, or Firefox.
+2. All features—registration, login, complaint submission, tracking timeline, notifications, admin status updates, analytics, and CSV export—work immediately using `localStorage`.
 
 ---
 
-## Option 2: Full PHP + MySQL Setup (XAMPP Classroom Demo)
+## Option 2: Full PHP + MySQL Setup (XAMPP)
 1. Open **XAMPP Control Panel** and start **Apache** and **MySQL**.
-2. Copy the entire `community-complaint-system` folder into:
+2. Copy the `community-complaint-system` folder into:
    `C:\xampp\htdocs\community-complaint-system`
-3. Open **phpMyAdmin** (`http://localhost/phpmyadmin`), go to **Import**, select `database/schema.sql`, and click **Import**.
-4. Update `DB_PASS` in `php/config.php` if your MySQL `root` user uses a password.
-5. Open `http://localhost/community-complaint-system/` — the top bar will switch to **Live Mode: PHP + MySQL**.
+3. Open **phpMyAdmin** (`http://localhost/phpmyadmin`), click **Import**, choose `database/schema.sql`, and click **Import**.
+   *(If upgrading from an older version, drop the previous `community_complaints` database first so all new tables and columns are created cleanly.)*
+4. Check `php/config.php` and update `DB_PASS` if your MySQL `root` user has a password.
+5. Visit `http://localhost/community-complaint-system/` — the top bar will automatically switch to **Live Mode: PHP + MySQL**.
 
-### Default Demo Accounts (Both Demo Mode & XAMPP Live Mode)
-- **Admin:** `admin@zcoer.edu` / `admin123`
-- **Resident:** `resident@zcoer.edu` / `resident123`
+### Default Demonstration Accounts
+- **Citizen Account:** `citizen@civicportal.org` / `citizen123`
+- **Administrator Account:** `admin@civicportal.org` / `admin123`

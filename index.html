@@ -4,29 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home | Community Complaint &amp; Problem Reporting System</title>
-  <meta name="description" content="Report, track, and resolve community issues online — Zeal College of Engineering and Research, Computer Engineering Department." />
+  <meta name="description" content="A transparent public grievance management platform to report community problems, track complaints, and build cleaner, safer neighborhoods." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
-  <!-- Institutional Top Bar -->
+  <!-- Civic Utility Top Bar -->
   <div class="institution-bar">
     <div class="container institution-bar-inner">
       <div class="institution-text">
-        <span class="badge-pill">Zeal Education Society's</span>
-        <span><strong>Zeal College of Engineering and Research</strong>, Narhe, Pune – 411041 | India</span>
+        <span class="badge-pill">Public Grievance Portal</span>
+        <span>24/7 Citizen Support &amp; Municipal Resolution Desk</span>
       </div>
       <div class="institution-meta">
-        <span>Computer Engineering Department</span>
+        <span>Helpline: 1800-555-0194</span>
         <span class="dot-sep" aria-hidden="true">•</span>
         <span class="backend-pill" id="backendModeBadge">Demo Mode</span>
       </div>
     </div>
   </div>
 
-  <!-- Shared App Navigation -->
+  <!-- Shared Navigation -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand">
@@ -37,8 +37,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <strong>CivicResolve</strong>
-          <small>Community Reporting Portal</small>
+          <strong>Community Complaint &amp; Problem Reporting System</strong>
+          <small>Public Grievance &amp; Civic Services Portal</small>
         </span>
       </a>
 
@@ -48,10 +48,13 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link active">Home</a>
-        <a href="report.html" class="nav-link nav-highlight">Report Issue</a>
-        <a href="track.html" class="nav-link">Track Issues</a>
-        <a href="admin.html" class="nav-link">Admin Panel</a>
-        <a href="about.html" class="nav-link">About Project</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="track.html" class="nav-link">Track Complaint</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="dashboard.html" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="admin.html" class="nav-link" id="navAdminLink">Admin</a>
         <div class="nav-auth-group">
           <span class="auth-user-pill hidden" id="navUserBadge"></span>
           <a href="login.html" class="nav-link" id="navLoginLink">Login</a>
@@ -63,178 +66,391 @@
   </header>
 
   <main>
-    <!-- App Hero + Quick Lookup -->
+    <!-- Hero Section -->
     <section class="hero">
       <div class="hero-bg-grid" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-kicker">
             <span class="pulse-dot" aria-hidden="true"></span>
-            ZCOER Computer Engineering • Group 35 • AY 2026–2027
+            Official Citizen Grievance Redressal Platform
           </div>
-          <h1>Report, Track &amp; Resolve Local Community Issues</h1>
+          <h1>Your Voice Matters. Report Issues. Create Better Communities.</h1>
           <p class="hero-subtitle">
-            A centralized digital portal for residents, students, and local administrators to submit complaints with photos, monitor live progress, and ensure accountable follow-up.
+            A simple and transparent platform to report community problems, track complaints and help build cleaner, safer and better neighbourhoods.
           </p>
 
           <div class="hero-actions">
             <a href="report.html" class="btn btn-primary">
-              + Report a New Issue
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Submit a Complaint
             </a>
             <a href="track.html" class="btn btn-secondary">
-              Track All Complaints
-            </a>
-            <a href="login.html" class="btn btn-ghost">
-              Resident / Admin Login →
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Track Your Complaint
             </a>
           </div>
 
-          <div class="team-card">
-            <div class="team-item">
-              <span class="team-label">Presented By</span>
-              <strong id="displayGroupName">Group 35</strong>
-            </div>
-            <div class="team-item">
-              <span class="team-label">Students &amp; Roll Numbers</span>
-              <strong id="displayStudents">[Add group details]</strong>
-            </div>
-            <div class="team-item">
-              <span class="team-label">Guided By</span>
-              <strong id="displayGuide">Prof. [Faculty Name]</strong>
-            </div>
+          <div class="hero-trust-strip">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Unique Complaint ID Tracking
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Real-Time Status Alerts
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Verified Department Routing
+            </span>
           </div>
         </div>
 
-        <!-- Quick Track Widget -->
-        <aside class="quick-track-card">
-          <span class="mono-pill">INSTANT LOOKUP</span>
-          <h2>Check Complaint Status</h2>
-          <p class="tracker-sub">Enter a Tracking ID (e.g., <code>ZC-2026-101</code>) or keyword to inspect current status.</p>
-          <form id="quickTrackForm" class="quick-track-form">
-            <input type="search" id="quickTrackInput" placeholder="e.g. ZC-2026-101 or Lab 304" required />
-            <button type="submit" class="btn btn-primary">Search</button>
-          </form>
-          <div id="quickTrackResult" class="quick-track-result"></div>
-        </aside>
+        <!-- Hero Visual + Quick Lookup -->
+        <div class="hero-visual-stack">
+          <div class="hero-illustration-card" aria-label="Community Services Illustration">
+            <svg viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Community civic infrastructure and resolution portal illustration">
+              <rect x="8" y="8" width="444" height="204" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(147,197,253,0.25)"/>
+              <!-- City Skyline -->
+              <rect x="34" y="102" width="46" height="84" rx="4" fill="#1e40af" opacity="0.85"/>
+              <rect x="44" y="114" width="10" height="10" rx="2" fill="#93c5fd"/>
+              <rect x="60" y="114" width="10" height="10" rx="2" fill="#93c5fd"/>
+              <rect x="44" y="132" width="10" height="10" rx="2" fill="#93c5fd"/>
+              <rect x="60" y="132" width="10" height="10" rx="2" fill="#93c5fd"/>
+              <rect x="90" y="76" width="58" height="110" rx="4" fill="#2563eb"/>
+              <rect x="102" y="90" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <rect x="124" y="90" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <rect x="102" y="110" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <rect x="124" y="110" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <rect x="102" y="130" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <rect x="124" y="130" width="12" height="12" rx="2" fill="#dbeafe"/>
+              <!-- Trees & Street Light -->
+              <circle cx="176" cy="144" r="18" fill="#10b981" opacity="0.85"/>
+              <rect x="174" y="158" width="4" height="28" fill="#cbd5e1"/>
+              <rect x="206" y="104" width="4" height="82" fill="#cbd5e1"/>
+              <path d="M206 104 Q220 96 232 104" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+              <circle cx="232" cy="108" r="6" fill="#fde047"/>
+              <!-- Ground Road -->
+              <rect x="24" y="184" width="412" height="6" rx="3" fill="#60a5fa" opacity="0.5"/>
+              <!-- Floating Ticket Resolution Card -->
+              <rect x="252" y="34" width="180" height="124" rx="12" fill="#ffffff"/>
+              <rect x="266" y="48" width="76" height="18" rx="9" fill="#dbeafe"/>
+              <text x="275" y="60" fill="#1d4ed8" font-family="Inter, sans-serif" font-size="9" font-weight="700">CR-2026-1001</text>
+              <circle cx="408" cy="57" r="10" fill="#d1fae5"/>
+              <path d="M403 57 L407 61 L414 53" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="266" y="76" width="142" height="8" rx="4" fill="#0b2545"/>
+              <rect x="266" y="92" width="110" height="6" rx="3" fill="#94a3b8"/>
+              <!-- Mini Progress Steps -->
+              <circle cx="274" cy="122" r="6" fill="#1d4ed8"/>
+              <line x1="280" y1="122" x2="314" y2="122" stroke="#1d4ed8" stroke-width="2.5"/>
+              <circle cx="320" cy="122" r="6" fill="#6d28d9"/>
+              <line x1="326" y1="122" x2="360" y2="122" stroke="#f59e0b" stroke-width="2.5"/>
+              <circle cx="366" cy="122" r="6" fill="#f59e0b"/>
+              <line x1="372" y1="122" x2="406" y2="122" stroke="#10b981" stroke-width="2.5"/>
+              <circle cx="412" cy="122" r="6" fill="#10b981"/>
+              <text x="266" y="143" fill="#475569" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Submitted → Review → Progress → Resolved</text>
+            </svg>
+          </div>
+
+          <aside class="quick-track-card">
+            <span class="mono-pill">INSTANT TRACKING</span>
+            <h2>Check Complaint Status</h2>
+            <p class="tracker-sub">Enter your Complaint ID (e.g., <code>CR-2026-1001</code>) or street keyword.</p>
+            <form id="quickTrackForm" class="quick-track-form">
+              <input type="search" id="quickTrackInput" placeholder="e.g. CR-2026-1001 or Oakwood" required />
+              <button type="submit" class="btn btn-primary">Track</button>
+            </form>
+            <div id="quickTrackResult" class="quick-track-result"></div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- Live Portal Metrics -->
-    <section class="section">
+    <!-- Statistics Cards -->
+    <section class="section" style="padding-bottom: 2.5rem;">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">LIVE PORTAL SUMMARY</span>
+          <span class="section-number">LIVE PUBLIC METRICS</span>
           <h2>Community Resolution Overview</h2>
-          <p class="section-lead">Real-time count of issues across Submitted, In Progress, and Resolved stages.</p>
+          <p class="section-lead">Real-time transparency across all reported grievances and citizen accounts.</p>
         </div>
 
         <div class="stats-strip">
           <div class="stat-box">
-            <span class="stat-label">Total Reports</span>
+            <div>
+              <span class="stat-label">Total Complaints</span>
+              <div style="font-size: 0.76rem; color: var(--text-soft);">All registered reports</div>
+            </div>
             <strong class="stat-val" id="statTotal">0</strong>
           </div>
-          <div class="stat-box stat-submitted">
-            <span class="stat-label">Submitted</span>
-            <strong class="stat-val" id="statSubmitted">0</strong>
-          </div>
-          <div class="stat-box stat-progress">
-            <span class="stat-label">In Progress</span>
-            <strong class="stat-val" id="statProgress">0</strong>
-          </div>
           <div class="stat-box stat-resolved">
-            <span class="stat-label">Resolved</span>
+            <div>
+              <span class="stat-label">Resolved Complaints</span>
+              <div style="font-size: 0.76rem; color: var(--text-soft);">Completed &amp; verified</div>
+            </div>
             <strong class="stat-val" id="statResolved">0</strong>
           </div>
-        </div>
-
-        <!-- 3-Step Flow -->
-        <div class="lifecycle-cards">
-          <div class="lifecycle-step step-report">
-            <div class="step-badge">STEP 01</div>
-            <h3>REPORT</h3>
-            <p>Resident logs in or fills the Report Issue form with category, location, description, and optional photo.</p>
+          <div class="stat-box stat-progress">
+            <div>
+              <span class="stat-label">Pending Complaints</span>
+              <div style="font-size: 0.76rem; color: var(--text-soft);">Active &amp; under review</div>
+            </div>
+            <strong class="stat-val" id="statPending">0</strong>
           </div>
-          <div class="lifecycle-arrow" aria-hidden="true">→</div>
-          <div class="lifecycle-step step-review">
-            <div class="step-badge">STEP 02</div>
-            <h3>REVIEW</h3>
-            <p>Administrator inspects incoming tickets in the Admin Panel and assigns resolution action.</p>
-          </div>
-          <div class="lifecycle-arrow" aria-hidden="true">→</div>
-          <div class="lifecycle-step step-resolve">
-            <div class="step-badge">STEP 03</div>
-            <h3>RESOLVE</h3>
-            <p>Status updates to In Progress or Resolved with remarks so residents can track completion.</p>
+          <div class="stat-box stat-submitted">
+            <div>
+              <span class="stat-label">Registered Citizens</span>
+              <div style="font-size: 0.76rem; color: var(--text-soft);">Active portal residents</div>
+            </div>
+            <strong class="stat-val" id="statCitizens">0</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Recent Reported Issues -->
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">HOW IT WORKS</span>
+          <h2>Four Simple Steps to Resolution</h2>
+          <p class="section-lead">From submitting a neighborhood issue to verified completion, every stage is documented.</p>
+        </div>
+
+        <div class="steps-4-grid">
+          <article class="step-card">
+            <div class="step-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            </div>
+            <span class="step-badge">STEP 01</span>
+            <h3>Register</h3>
+            <p>Create your free citizen profile with your contact details and neighborhood pincode for personalized updates.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="step-badge">STEP 02</span>
+            <h3>Report</h3>
+            <p>Submit the complaint form with category, location, priority level, incident date, and optional photo evidence.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <span class="step-badge">STEP 03</span>
+            <h3>Track</h3>
+            <p>Use your unique Complaint ID to monitor live status transitions, assigned department, and official remarks.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon-circle" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <span class="step-badge">STEP 04</span>
+            <h3>Resolve</h3>
+            <p>Municipal authorities address the issue, post completion remarks, and send an instant notification to your dashboard.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complaint Categories / Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">CIVIC SERVICES &amp; CATEGORIES</span>
+          <h2>Complaint Categories We Handle</h2>
+          <p class="section-lead">Select any public service category below to submit an issue directly to the responsible department.</p>
+        </div>
+
+        <div class="categories-grid">
+          <a href="report.html?category=Road%20and%20Transportation" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19L8 5"/><path d="M16 5l4 14"/><path d="M12 6v4"/><path d="M12 14v4"/></svg></div>
+            <h3>Road and Transportation</h3>
+            <p>Potholes, damaged pavements, and traffic signal malfunctions.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Water%20Supply" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+            <h3>Water Supply</h3>
+            <p>Pipeline leaks, low pressure, and water contamination alerts.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Electricity" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3>Electricity</h3>
+            <p>Power outages, exposed wires, and transformer faults.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Garbage%20and%20Waste%20Management" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+            <h3>Garbage &amp; Waste</h3>
+            <p>Missed pickups, overflowing bins, and illegal dumping.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Drainage%20and%20Sewage" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M2 16h20"/><path d="M6 8v8"/><path d="M12 8v8"/><path d="M18 8v8"/></svg></div>
+            <h3>Drainage &amp; Sewage</h3>
+            <p>Blocked storm drains, overflowing manholes, and waterlogging.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Street%20Lights" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+            <h3>Street Lights</h3>
+            <p>Non-functional, flickering, or damaged public street lamps.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Public%20Safety" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Public Safety</h3>
+            <p>Unsafe crossings, broken barriers, and neighborhood hazards.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Sanitation" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 10h14"/><path d="M7 15h10"/></svg></div>
+            <h3>Sanitation</h3>
+            <p>Public hygiene, stagnant water, and pest control requests.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Noise%20Pollution" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+            <h3>Noise Pollution</h3>
+            <p>Late-night construction noise and loudspeaker violations.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+
+          <a href="report.html?category=Other%20Issues" class="category-card">
+            <div class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <h3>Other Issues</h3>
+            <p>Any other local infrastructure or municipal service concern.</p>
+            <span class="category-link">Report issue →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Our Platform -->
     <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">WHY CHOOSE OUR PLATFORM</span>
+          <h2>Built for Citizen Trust &amp; Civic Accountability</h2>
+          <p class="section-lead">Modern digital workflows ensure no community concern goes unnoticed.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>End-to-End Transparency</h3>
+            <p>Every complaint receives a unique tracking ID and full status timeline visible from submission through resolution.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Smart Department Routing</h3>
+            <p>Reports are categorized and assigned directly to specialized municipal departments for faster field action.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Evidence &amp; Priority Support</h3>
+            <p>Attach photos, pinpoint street addresses with pincodes, and flag high-priority safety hazards immediately.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Instant Notifications</h3>
+            <p>Citizens receive dashboard notifications whenever an administrator reviews, assigns, or resolves their complaint.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Updates -->
+    <section class="section">
       <div class="container">
         <div class="section-header demo-header-row">
           <div>
-            <span class="section-number">RECENT SUBMISSIONS</span>
-            <h2>Latest Community Reports</h2>
-            <p class="section-lead">Recent complaints recorded in the centralized database.</p>
+            <span class="section-number">LATEST UPDATES</span>
+            <h2>Recent Community Reports &amp; Resolutions</h2>
+            <p class="section-lead">Live activity across neighborhoods — sample demonstrations are clearly labeled.</p>
           </div>
-          <a href="track.html" class="btn btn-secondary">View All &amp; Filter →</a>
+          <a href="track.html" class="btn btn-secondary">Track All Complaints →</a>
         </div>
 
         <div class="recent-grid" id="recentComplaints"></div>
       </div>
     </section>
 
-    <!-- Where It Can Be Used -->
-    <section class="section">
+    <!-- Frequently Asked Questions -->
+    <section class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <span class="section-number">SUPPORTED COMMUNITIES</span>
-          <h2>Where This Portal Can Be Used</h2>
-          <p class="section-lead">Customizable categories and authorities for multiple community setups.</p>
+        <div class="section-header" style="text-align: center; margin-inline: auto;">
+          <span class="section-number">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-lead">Everything you need to know about reporting and tracking community issues.</p>
         </div>
 
-        <div class="apps-grid">
-          <article class="app-card">
-            <span class="app-num">01</span>
-            <h3>Residential Societies</h3>
-            <p>Report broken lights, water leakage, waste collection, and maintenance issues.</p>
-            <div class="app-tags"><span>Broken Lights</span><span>Water Leakage</span></div>
-          </article>
-          <article class="app-card">
-            <span class="app-num">02</span>
-            <h3>College Campus</h3>
-            <p>Report damaged classroom facilities, lab equipment, or sanitation problems.</p>
-            <div class="app-tags"><span>Facilities</span><span>Sanitation</span></div>
-          </article>
-          <article class="app-card">
-            <span class="app-num">03</span>
-            <h3>Local Community</h3>
-            <p>Record road damage, drainage blockages, noise concerns, or public-area hazards.</p>
-            <div class="app-tags"><span>Road Damage</span><span>Drainage</span></div>
-          </article>
-          <article class="app-card">
-            <span class="app-num">04</span>
-            <h3>Municipal Support Desk</h3>
-            <p>Organize citizen reports centrally and monitor progress by category or status.</p>
-            <div class="app-tags"><span>Categorized</span><span>Monitoring</span></div>
-          </article>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-question">
+              <span>How do I submit a new community complaint?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Click <strong>Submit a Complaint</strong>, fill in the title, category, description, full address, city, pincode, incident date, priority, and optionally attach photo evidence. You will immediately receive a unique Complaint ID.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How can I track the progress of my submitted complaint?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Visit the <strong>Track Complaint</strong> page or use the Instant Tracking box on the homepage with your Complaint ID (such as <code>CR-2026-1001</code>) to view the 4-stage visual timeline, assigned department, and administrator remarks.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Do I need an account to view my past complaints and notifications?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes, registering and signing in as a Citizen unlocks your personal <strong>User Dashboard</strong>, <strong>My Complaints</strong> history, real-time status notifications, and profile settings.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>What happens after an administrator updates my complaint?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Whenever an administrator updates the status, assigns a department, or posts remarks, the status history is recorded immediately and a notification appears in your User Dashboard.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Strip -->
-    <section class="section section-alt">
+    <!-- Contact Information & CTA -->
+    <section class="section">
       <div class="container">
         <div class="cta-strip">
           <div>
-            <h2>Need to Report a Local Problem?</h2>
-            <p>Submit an issue in under a minute or explore the full PBL documentation and architecture.</p>
+            <h2>Need Assistance or Ready to Report an Issue?</h2>
+            <p>Support Desk: <strong>support@civicportal.org</strong> • Helpline: <strong>+1 (800) 555-0194</strong> • Civic Services Complex, 120 Central Avenue</p>
           </div>
           <div class="cta-actions">
-            <a href="report.html" class="btn btn-white">Report an Issue</a>
-            <a href="about.html" class="btn btn-secondary">Project Documentation</a>
+            <a href="report.html" class="btn btn-white">Submit a Complaint</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Support Team</a>
           </div>
         </div>
       </div>
@@ -242,16 +458,44 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-thankyou">
-        <span class="footer-badge">CIVICRESOLVE • ZCOER</span>
-        <h2>Community Complaint &amp; Problem Reporting System</h2>
-        <p>A web-based platform for reporting, tracking and resolving local issues.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="footer-badge">PUBLIC GRIEVANCE PORTAL</span>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem;">Community Complaint &amp; Problem Reporting System</h3>
+          <p style="font-size: 0.86rem; color: #94a3b8; margin: 0;">Empowering citizens and local authorities to collaborate on cleaner, safer, and responsive neighborhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Platform</a></li>
+            <li><a href="report.html">Submit Complaint</a></li>
+            <li><a href="track.html">Track Complaint</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="admin.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Contact</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact Us Form</a></li>
+            <li>Email: support@civicportal.org</li>
+            <li>Phone: +1 (800) 555-0194</li>
+            <li>120 Central Avenue, Suite 400</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-meta">
-        <p><strong>Group 35</strong> • Computer Engineering Department</p>
-        <p>Zeal College of Engineering and Research, Narhe, Pune – 411041 | India</p>
-        <p>PBL / Seminar Presentation • Academic Year 2026–2027 • Semester I</p>
+      <div class="footer-bottom">
+        <span>© 2026 Community Complaint &amp; Problem Reporting System. All rights reserved.</span>
+        <span>Transparent Civic Grievance Redressal</span>
       </div>
     </div>
   </footer>
